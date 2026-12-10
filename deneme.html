@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor &amp; Volt: everyday clothing and gadgets</title>
+<style>
+  :root {
+    --mist: #eef2f7;
+    --surface: #ffffff;
+    --cobalt: #2b50e6;
+    --cobalt-deep: #1d38b0;
+    --sun: #ffd43b;
+    --text: #1b2236;
+    --muted: #5b6579;
+    --line: #d6dde9;
+    --radius: 18px;
+    --font: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --mist: #10172a;
+      --surface: #19223a;
+      --text: #eef2fb;
+      --muted: #a4afc8;
+      --line: #2b3656;
+      --cobalt: #6f8cff;
+      --cobalt-deep: #9db0ff;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--mist);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--mist) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; letter-spacing: -0.03em; font-size: 1.2rem; text-decoration: none; }
+  nav { display: flex; gap: 22px; align-items: center; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+  nav a:hover { color: var(--text); }
+  .bag { position: relative; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+  .bag span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--cobalt); color: #fff; font-size: .8rem; }
+  .bag.bump span { animation: bump .35s ease; }
+  @keyframes bump { 50% { transform: scale(1.35); } }
+
+  /* Hero */
+  .hero { padding: 72px 0 56px; display: grid; gap: 40px; grid-template-columns: 1.2fr 1fr; align-items: center; }
+  h1 { font-size: clamp(2.5rem, 7vw, 4.6rem); line-height: 1; letter-spacing: -0.045em; font-weight: 800; max-width: 12ch; }
+  .lead { margin-top: 20px; color: var(--muted); font-size: 1.1rem; max-width: 46ch; }
+  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 14px 26px; cursor: pointer; text-decoration: none; display: inline-block; transition: transform .15s ease, background .15s ease; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--cobalt); color: #fff; }
+  .btn.primary:hover { background: var(--cobalt-deep); }
+  .btn.primary[aria-pressed="true"] { background: #17a05d; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--text); }
+
+  .drop { background: var(--cobalt); color: #fff; border-radius: 28px; padding: 28px; }
+  .drop p { font-weight: 600; opacity: .9; }
+  .clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .clock div { background: rgba(255,255,255,.14); border-radius: 14px; padding: 14px 4px; text-align: center; }
+  .clock b { display: block; font-size: clamp(1.5rem, 5vw, 2.1rem); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .clock small { font-size: .75rem; opacity: .85; }
+  .drop .note { margin-top: 16px; font-size: .95rem; min-height: 1.5em; }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.035em; line-height: 1.1; }
+  .sub { color: var(--muted); margin-top: 10px; max-width: 52ch; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-top: 32px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .tile { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  .tile svg { width: 46%; height: auto; }
+  .info { padding: 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .info h3 { font-size: 1.05rem; }
+  .info p { color: var(--muted); font-size: .92rem; }
+  .buy { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; }
+  .price { font-weight: 800; font-size: 1.1rem; }
+  .add { font: inherit; font-weight: 700; font-size: .9rem; border: 0; background: var(--text); color: var(--mist); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: transform .15s ease; }
+  .add:active { transform: scale(.95); }
+
+  .points { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); margin-top: 32px; }
+  .point { border-top: 3px solid var(--sun); padding-top: 16px; }
+  .point h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .point p { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: .92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: var(--text); color: var(--mist); padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: .95rem; max-width: calc(100% - 32px); transition: transform .3s ease; z-index: 20; text-align: center; }
+  .toast.show { transform: translate(-50%, 0); }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 44px; }
+    .points { grid-template-columns: 1fr; }
+    nav a { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Harbor &amp; Volt</a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#why">Why us</a>
+      <button class="bag" id="bag" type="button" aria-label="Bag, 0 items">Bag<span id="count">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Gear you’ll actually use every day.</h1>
+      <p class="lead">Well-made jackets, bags and small electronics, chosen by a small team and shipped in two days.</p>
+      <div class="actions">
+        <a class="btn primary" href="#shop">Shop the collection</a>
+        <a class="btn ghost" href="#why">How we pick</a>
+      </div>
+    </div>
+
+    <aside class="drop" aria-labelledby="dropTitle">
+      <p id="dropTitle">Next drop opens in</p>
+      <div class="clock" role="timer" aria-live="off">
+        <div><b id="d">0</b><small>days</small></div>
+        <div><b id="h">00</b><small>hours</small></div>
+        <div><b id="m">00</b><small>minutes</small></div>
+        <div><b id="s">00</b><small>seconds</small></div>
+      </div>
+      <button class="btn" id="remind" type="button" aria-pressed="false" style="margin-top:20px;background:var(--sun);color:#1b2236;width:100%">Remind me</button>
+      <p class="note" id="note" aria-live="polite"></p>
+    </aside>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>This week’s picks</h2>
+      <p class="sub">Four things we use ourselves. Free returns for 30 days.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Why people come back</h2>
+      <div class="points">
+        <div class="point"><h3>Small, tested range</h3><p>We carry a few dozen products and test each one for a month before it goes on sale.</p></div>
+        <div class="point"><h3>Clear pricing</h3><p>The price you see includes tax and delivery. There is nothing added at checkout.</p></div>
+        <div class="point"><h3>Easy returns</h3><p>Not right? Send it back within 30 days and we refund the full amount.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Harbor &amp; Volt. Sample page.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Products
+  const products = [
+    { id: 1, name: "Field jacket", desc: "Water-resistant shell, five pockets", price: 98, bg: "#ffe9a8",
+      icon: '<path d="M20 12l12-6 12 6 14 8-6 12-8-4v26H20V28l-8 4-6-12z" fill="#1b2236"/>' },
+    { id: 2, name: "Wireless earbuds", desc: "28 hours with the case", price: 59, bg: "#cfe0ff",
+      icon: '<circle cx="22" cy="28" r="12" fill="#1b2236"/><circle cx="46" cy="28" r="12" fill="#1b2236"/><rect x="29" y="38" width="6" height="18" rx="3" fill="#1b2236"/>' },
+    { id: 3, name: "Daily backpack", desc: "20 litres, fits a 15 inch laptop", price: 74, bg: "#ffd2c4",
+      icon: '<rect x="14" y="14" width="36" height="44" rx="14" fill="#1b2236"/><rect x="22" y="34" width="20" height="14" rx="4" fill="#ffd43b"/><path d="M24 14a8 8 0 0 1 16 0" stroke="#1b2236" stroke-width="5" fill="none"/>' },
+    { id: 4, name: "Desk charger", desc: "Charges three devices at once", price: 39, bg: "#c8f1dc",
+      icon: '<rect x="8" y="38" width="48" height="14" rx="7" fill="#1b2236"/><rect x="18" y="14" width="28" height="22" rx="5" fill="#1b2236"/><path d="M33 18l-6 9h5l-2 7 7-10h-5z" fill="#ffd43b"/>' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const money = n => "$" + n.toFixed(0);
+  let bagItems = 0, bagTotal = 0, toastTimer;
+
+  // Render product cards
+  $("grid").innerHTML = products.map(p => `
+    <article class="card">
+      <div class="tile" style="background:${p.bg}">
+        <svg viewBox="0 0 64 64" aria-hidden="true">${p.icon}</svg>
+      </div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="buy">
+          <span class="price">${money(p.price)}</span>
+          <button class="add" type="button" data-id="${p.id}">Add to bag</button>
+        </div>
+      </div>
+    </article>`).join("");
+
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  // Add to bag (the working button)
+  $("grid").addEventListener("click", e => {
+    const btn = e.target.closest(".add");
+    if (!btn) return;
+    const p = products.find(x => x.id === Number(btn.dataset.id));
+    bagItems += 1;
+    bagTotal += p.price;
+    $("count").textContent = bagItems;
+    $("bag").setAttribute("aria-label", `Bag, ${bagItems} item${bagItems === 1 ? "" : "s"}`);
+    $("bag").classList.remove("bump");
+    void $("bag").offsetWidth;
+    $("bag").classList.add("bump");
+    toast(`${p.name} added. Bag total ${money(bagTotal)}.`);
+  });
+
+  $("bag").addEventListener("click", () => {
+    toast(bagItems ? `${bagItems} item${bagItems === 1 ? "" : "s"} in your bag. Total ${money(bagTotal)}.` : "Your bag is empty. Add something from the picks below.");
+  });
+
+  // Countdown to next Friday 18:00 local time
+  function nextDrop() {
+    const now = new Date();
+    const t = new Date(now);
+    t.setHours(18, 0, 0, 0);
+    t.setDate(now.getDate() + ((5 - now.getDay() + 7) % 7));
+    if (t <= now) t.setDate(t.getDate() + 7);
+    return t;
+  }
+  const target = nextDrop();
+  function tick() {
+    let diff = Math.max(0, Math.floor((target - new Date()) / 1000));
+    const d = Math.floor(diff / 86400); diff %= 86400;
+    const h = Math.floor(diff / 3600); diff %= 3600;
+    const m = Math.floor(diff / 60), s = diff % 60;
+    $("d").textContent = d;
+    $("h").textContent = String(h).padStart(2, "0");
+    $("m").textContent = String(m).padStart(2, "0");
+    $("s").textContent = String(s).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Remind me toggle
+  $("remind").addEventListener("click", function () {
+    const on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", on);
+    this.textContent = on ? "Reminder set" : "Remind me";
+    this.style.background = on ? "#fff" : "var(--sun)";
+    $("note").textContent = on ? "We’ll remind you when the drop opens on " + target.toLocaleDateString(undefined, { weekday: "long" }) + " at 6 pm." : "";
+  });
+</script>
+</body>
+</html>
